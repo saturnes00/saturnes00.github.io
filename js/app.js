@@ -362,7 +362,7 @@
 
 	(() => {
 		// section en cours dans la nav
-		const liens = $$(".nav nav a"), barre = $(".nav .avance");
+		const liens = $$(".nav nav a[href^='#']"), barre = $(".nav .avance");
 		const sections = liens.map((a) => $(a.getAttribute("href")));
 		const obs = new IntersectionObserver((entrees) => {
 			for (const e of entrees) if (e.isIntersecting) {

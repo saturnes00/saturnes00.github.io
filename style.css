@@ -219,6 +219,45 @@ main, .pied { position: relative; z-index: 1; }
 .dormeur.eveil canvas { filter: none; animation: sursaut .9s var(--doux) forwards; }
 @keyframes sursaut { 0% { transform: scale(1); } 35% { transform: scale(1.14) rotate(-5deg); } 70% { transform: scale(1.05) rotate(3deg); } 100% { transform: scale(1.08) rotate(0); } }
 
+/* étoiles, une par nom */
+.etoiles { --fond-section: var(--fond); --accent: var(--rose); background: var(--fond); padding: 20vh clamp(20px, 6vw, 100px); }
+.etoiles-tete .phrase { max-width: 640px; margin-top: 4vh; }
+.etoiles-corps { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: center; margin-top: 8vh; }
+.vivier { margin: 0; display: grid; justify-items: center; gap: 18px; }
+.etoile-bouton {
+	padding: 0; border: 1px solid rgba(236, 228, 255, .12); border-radius: 4px; background: var(--nuit);
+	cursor: pointer; line-height: 0;
+}
+.etoile-bouton:hover { border-color: rgba(236, 228, 255, .3); }
+.etoile-bouton canvas { display: block; image-rendering: pixelated; }
+.vivier figcaption { display: flex; gap: 14px; align-items: baseline; font: 400 12px var(--pixel); }
+.etoile-nom { color: var(--lavande); font-weight: 700; font-size: 16px; }
+.etoile-numero { color: var(--discret); }
+.reglage { display: block; font: 400 10px var(--pixel); color: var(--discret); text-transform: uppercase; margin: 0 0 10px; }
+.etoiles-reglages .palettes { margin-bottom: 28px; }
+.champ { display: flex; gap: 8px; margin-bottom: 28px; }
+.champ input {
+	flex: 1; min-width: 0; font: 400 18px var(--texte); color: var(--lavande);
+	background: var(--nuit); border: 1px solid rgba(236, 228, 255, .2); border-radius: 4px; padding: 11px 13px;
+}
+.champ input::placeholder { color: #6f6590; }
+.champ input:focus { border-color: var(--rose); outline: none; }
+.petit-bouton {
+	font: 400 10px var(--pixel); color: var(--lavande); background: transparent; cursor: pointer;
+	border: 1px solid rgba(236, 228, 255, .3); border-radius: 4px; padding: 0 12px;
+}
+.petit-bouton:hover { border-color: var(--lavande); }
+.aide { font-size: 14px; margin: 0 0 22px; }
+
+/* page labs */
+.page-exp main { padding-top: 120px; }
+.exp-tete { padding: 10vh clamp(20px, 6vw, 100px) 4vh; }
+.exp-tete .titre-outil { font-size: clamp(54px, 9vw, 150px); color: var(--lavande); }
+.exp-tete .phrase { max-width: 680px; margin-top: 4vh; }
+.page-exp .etoiles { padding-top: 10vh; }
+.page-exp .etoiles .titre-outil { font-size: clamp(36px, 5.2vw, 96px); }
+.page-exp .pied { padding-top: 10vh; }
+
 /* forest utilities */
 .foret { --fond-section: #050d0b; background: #050d0b; padding: 20vh clamp(20px, 6vw, 100px) 22vh; }
 .foret .titre-outil { display: grid; gap: .2em; }
@@ -279,7 +318,7 @@ main, .pied { position: relative; z-index: 1; }
 	.titre-accueil { flex-wrap: wrap; justify-content: center; font-size: 17vw; row-gap: .3em; max-width: 92vw; }
 	.titre-accueil .mot-d { flex-basis: 100%; display: flex; justify-content: center; }
 	.accueil .meta { top: 20vh; }
-	.apropos { grid-template-columns: 1fr; }
+	.apropos, .etoiles-corps { grid-template-columns: 1fr; }
 	.fiche > div { grid-template-columns: 1fr; gap: 2px; }
 }
 
