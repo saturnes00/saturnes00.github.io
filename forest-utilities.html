@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr" data-absent="Forest Utilities · à tout à l'heure">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Forest Utilities · Thémia</title>
+	<meta name="description" content="Forest Utilities : des outils du quotidien, chacun avec sa bête. DiskMole, StepHog et JamJay.">
+	<meta name="theme-color" content="#000000">
+	<meta name="color-scheme" content="dark">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Forest Utilities">
+	<meta property="og:description" content="Des outils du quotidien, chacun avec sa bête.">
+	<meta property="og:image" content="https://saturnes00.github.io/images/apercu-foret.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:url" content="https://saturnes00.github.io/forest-utilities.html">
+	<meta property="og:locale" content="fr_FR">
+	<link rel="canonical" href="https://saturnes00.github.io/forest-utilities.html">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="images/favicon-foret.svg" type="image/svg+xml">
+	<link rel="preload" href="polices/FunnelDisplay.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/foret.css">
+	<link rel="prefetch" href="index.html">
+	<link rel="prefetch" href="seaditors.html">
+</head>
+<body>
+	<a class="evitement" href="#contenu">Aller au contenu</a>
+
+	<nav class="pages" aria-label="Pages">
+		<a href="index.html">Thémia</a>
+		<a href="forest-utilities.html" aria-current="page">Forest Utilities</a>
+		<a href="seaditors.html">Seaditors</a>
+	</nav>
+
+	<div class="page">
+		<header class="entete">
+			<div class="enseigne">
+				<h1 class="nom double" aria-label="Forest Utilities"><span class="mot">Forest</span> <span class="mot">Utilities</span></h1>
+				<nav class="sommaire" aria-label="Sections">
+					<a href="#diskmole"><span>01</span> DiskMole <small>bêta</small></a>
+					<a href="#stephog"><span>02</span> StepHog <small>en cours</small></a>
+					<a href="#jamjay"><span>03</span> JamJay <small>en cours</small></a>
+				</nav>
+			</div>
+			<div class="carte">
+				<div class="bete" role="img" aria-label="Le logo de Forest Utilities : le Mothman en pixel art, ailes ouvertes"></div>
+				<p class="accroche">Des outils du quotidien, chacun avec sa bête.</p>
+				<p class="moment"><span>À télécharger</span> <a href="https://github.com/saturnes00/DiskMole/releases/tag/beta">DiskMole</a>, en bêta. Les deux autres arrivent.</p>
+				<a class="bouton" href="https://github.com/saturnes00">saturnes00 sur GitHub</a>
+			</div>
+		</header>
+
+		<main id="contenu" class="contenu">
+			<section id="diskmole" aria-labelledby="t-diskmole">
+				<h2 id="t-diskmole" class="titre"><span>01</span> DiskMole</h2>
+				<p class="phrase seule">Voir ce qui prend de la place, se promener dedans, supprimer.</p>
+				<!-- les fichiers de ce site et leur poids en octets -->
+				<div class="disque demo">
+					<div class="anneau" aria-hidden="true"></div>
+					<ul class="dossiers" aria-label="Ce que pèse ce site, dossier par dossier">
+						<li data-fichiers="apercu.png:58119 apercu-foret.png:18896 apercu-seaditors.png:17219 favicon.svg:6956 favicon-seaditors.svg:4008 favicon-foret.svg:2751">images <span>108 Ko</span></li>
+						<li data-fichiers="chat.js:13662 seaditors.js:11523 abysse.js:10708 foret.js:6891 site.js:5507 mothman.js:4526 nom.js:1976 pas.js:1813">js <span>57 Ko</span></li>
+						<li data-fichiers="forest-utilities.html:8205 seaditors.html:7629 index.html:6147 404.html:1437">pages <span>23 Ko</span></li>
+						<li data-fichiers="FunnelDisplay.woff2:17712 OFL-FunnelDisplay.txt:4382">polices <span>22 Ko</span></li>
+						<li data-fichiers="style.css:11578 foret.css:2569 seaditors.css:2405">styles <span>17 Ko</span></li>
+					</ul>
+				</div>
+				<dl class="fiche">
+					<div><dt>Sa bête</dt><dd>Une taupe.</dd></div>
+					<div><dt>L'anneau</dt><dd>Le dossier est au centre, chaque part a la taille de ce qu'elle occupe. Un clic pour entrer, un clic au centre pour remonter.</dd></div>
+					<div><dt>Le nettoyage</dt><dd>Quand tu jettes une appli ou un jeu, DiskMole retrouve ce qu'il a laissé ailleurs et te laisse cocher ce qui part.</dd></div>
+					<div><dt>La corbeille</dt><dd>Rien n'est jamais supprimé pour de bon : tout part à la corbeille du système.</dd></div>
+					<div><dt>Tourne sur</dt><dd>macOS et Windows.</dd></div>
+					<div><dt>État</dt><dd>Bêta 0.1, ça marche, mais c'est jeune.</dd></div>
+				</dl>
+				<div class="liens">
+					<a class="bouton" href="https://github.com/saturnes00/DiskMole/releases/tag/beta">Télécharger la bêta</a>
+					<a class="bouton" href="https://github.com/saturnes00/DiskMole">Voir le code</a>
+				</div>
+			</section>
+
+			<section id="stephog" aria-labelledby="t-stephog">
+				<h2 id="t-stephog" class="titre"><span>02</span> StepHog</h2>
+				<p class="phrase seule">Voir son code s'exécuter, une ligne à la fois.</p>
+				<!-- un vrai petit programme, à parcourir comme dans StepHog -->
+				<div class="pas demo" role="group" aria-label="Essai : un programme Python de quatre lignes, à parcourir étape par étape" hidden>
+					<ol class="source">
+						<li><code>total = 0</code></li>
+						<li><code>for n in [3, 4, 5]:</code></li>
+						<li><code>    total += n</code></li>
+						<li><code>print(total)</code></li>
+					</ol>
+					<dl class="etat">
+						<div><dt>total</dt><dd data-nom="total"></dd></div>
+						<div><dt>n</dt><dd data-nom="n"></dd></div>
+						<div><dt>Affiche</dt><dd data-nom="sortie"></dd></div>
+					</dl>
+					<div class="liens">
+						<button type="button" class="bouton" data-pas="-1">Reculer</button>
+						<button type="button" class="bouton" data-pas="1">Avancer d'une ligne</button>
+					</div>
+					<p class="compte" aria-live="polite"></p>
+				</div>
+				<dl class="fiche">
+					<div><dt>Sa bête</dt><dd>Un hérisson.</dd></div>
+					<div><dt>Les variables</dt><dd>Visibles à chaque ligne, avec ce qui vient de changer.</dd></div>
+					<div><dt>Le retour</dt><dd>On peut revenir en arrière, pas seulement avancer.</dd></div>
+					<div><dt>Lit</dt><dd>Python, C et C++.</dd></div>
+					<div><dt>État</dt><dd>En cours, pas encore à télécharger.</dd></div>
+				</dl>
+			</section>
+
+			<section id="jamjay" aria-labelledby="t-jamjay">
+				<h2 id="t-jamjay" class="titre"><span>03</span> JamJay</h2>
+				<p class="phrase seule">Écouter YouTube Music à plusieurs, en même temps, dans une room.</p>
+				<!-- deux lecteurs, une seule lecture -->
+				<div class="room demo" role="group" aria-label="Essai : deux personnes dans la même room" hidden>
+					<div class="ecoute"><p>Toi <span class="temps">0:00</span></p><input class="piste curseur" type="range" min="0" max="200" step="1" value="0" aria-label="Position du morceau, chez toi"><button type="button" class="bouton">Lecture</button></div>
+					<div class="ecoute"><p>Ton pote <span class="temps">0:00</span></p><input class="piste curseur" type="range" min="0" max="200" step="1" value="0" aria-label="Position du morceau, chez ton pote"><button type="button" class="bouton">Lecture</button></div>
+				</div>
+				<dl class="fiche">
+					<div><dt>Sa bête</dt><dd>Un geai bleu.</dd></div>
+					<div><dt>La room</dt><dd>Une personne l'ouvre, les autres entrent avec un code.</dd></div>
+					<div><dt>La file</dt><dd>Commune : chacun ajoute ses morceaux.</dd></div>
+					<div><dt>La lecture</dt><dd>Le même morceau, au même moment, chez tout le monde.</dd></div>
+					<div><dt>État</dt><dd>En cours, pas encore à télécharger.</dd></div>
+				</dl>
+			</section>
+
+			<nav class="suite-pages" aria-label="Les autres pages">
+				<a class="ailleurs" href="index.html">Thémia</a>
+				<a class="ailleurs" href="seaditors.html">Seaditors</a>
+			</nav>
+
+			<footer class="pied">
+				<div class="petite-bete" aria-hidden="true"></div>
+				<p>Thémia, 2026</p>
+			</footer>
+		</main>
+	</div>
+
+	<script src="js/nom.js"></script>
+	<script src="js/mothman.js"></script>
+	<script src="js/foret.js"></script>
+	<script src="js/pas.js"></script>
+</body>
+</html>

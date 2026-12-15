@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- l'image de partage de Forest Utilities (1200 x 630) : ouvrir cette page et la capturer vers ../images/apercu-foret.png -->
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<style>
+		@font-face { font-family: "Funnel Display"; src: url("../polices/FunnelDisplay.woff2") format("woff2"); font-weight: 300 800; }
+		html, body { margin: 0; }
+		body { width: 1200px; height: 630px; background: #000; color: #fff; font-family: "Funnel Display", sans-serif; display: grid; grid-template-columns: 1fr 500px; grid-template-rows: 1fr auto; overflow: hidden; }
+		h1 { margin: 0; padding: 30px 24px; font-size: 168px; font-weight: 700; letter-spacing: -.03em; line-height: .84; }
+		p { grid-column: 1 / -1; margin: 0; padding: 26px 28px 30px; border-top: 4px solid #fff; font-size: 52px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+		#bete { display: grid; place-items: center; border-left: 4px solid #fff; }
+		svg { width: 440px; fill: #fff; shape-rendering: crispEdges; }
+	</style>
+</head>
+<body>
+	<h1>Forest<br>Utilities</h1>
+	<div id="bete"></div>
+	<p>Des outils du quotidien, chacun avec sa bête.</p>
+	<script src="../js/mothman.js"></script>
+	<script>
+		const { l, h, yeux, poses } = MOTHMAN;
+		document.getElementById("bete").innerHTML = `<svg viewBox="0 0 ${l} ${h}"><path d="${poses[0]}${yeux.map(([x, y]) => `M${x + 2} ${y + 2}h2v2h-2z`).join("")}"/></svg>`;
+	</script>
+</body>
+</html>

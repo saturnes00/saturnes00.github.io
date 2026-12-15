@@ -1,0 +1,206 @@
+@font-face { font-family: "Funnel Display"; src: url("../polices/FunnelDisplay.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+
+/* noir et blanc, un seul trait, une seule marge : la page est un tableau */
+:root {
+	--noir: #000;
+	--blanc: #fff;
+	--trait: 2px solid var(--blanc);
+	--case: 16px 20px;
+	--texte: "Funnel Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--doux: cubic-bezier(.22, .8, .24, 1);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--noir); }
+/* d'une page à l'autre, un fondu court au lieu d'une coupure (là où le navigateur sait faire) */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: .22s; }
+.pages { view-transition-name: pages; }
+@media (prefers-reduced-motion: no-preference) {
+	html { scroll-behavior: smooth; }
+	/* les survols s'inversent vite, mais sans claquer */
+	a, .bouton, .fiche div, .fiche dt, .fiche dd, .travail, .travail p, .dossiers li, .source li, .etat div { transition: background-color .12s, color .12s, border-color .12s; }
+}
+@media (prefers-reduced-motion: reduce) {
+	@view-transition { navigation: none; }
+}
+body {
+	margin: 0;
+	background: var(--noir);
+	color: var(--blanc);
+	font: 400 18px/1.35 var(--texte);
+	-webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+a:hover { background: var(--blanc); color: var(--noir); }
+::selection { background: var(--blanc); color: var(--noir); }
+:focus-visible { outline: 4px solid var(--blanc); outline-offset: 2px; }
+
+.evitement {
+	position: fixed; left: 0; top: -80px; z-index: 20;
+	background: var(--blanc); color: var(--noir); padding: var(--case); font-weight: 700;
+}
+.evitement:focus { top: 0; }
+
+/* la barre commune à toutes les pages ; devant, sinon la boîte des titres géants attrape ses clics */
+.pages { position: relative; z-index: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-bottom: var(--trait); }
+.pages a { padding: 10px 20px; font-weight: 700; text-decoration: none; }
+.pages a + a { border-left: var(--trait); }
+.pages a[aria-current] { background: var(--blanc); color: var(--noir); }
+.pages a:focus-visible { outline-offset: -8px; }
+.pages a[aria-current]:focus-visible, .pages a:hover:focus-visible { outline-color: var(--noir); }
+
+.page { display: grid; grid-template-columns: 5fr 7fr; }
+/* l'en-tete s'efface pour que le nom et la carte se posent sur la grille */
+.entete { display: contents; }
+
+/* même hauteur sur toutes les pages : d'une page à l'autre, les traits ne bougent pas */
+.enseigne { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 18vw; height: 23vw; border-bottom: var(--trait); }
+.sommaire { display: flex; flex-direction: column; border-left: var(--trait); }
+.sommaire a { flex: 1; display: flex; align-items: end; gap: .5em; padding: 10px 16px; font-size: clamp(16px, 1.5vw, 30px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-decoration: none; }
+.sommaire a + a { border-top: var(--trait); }
+.sommaire small { margin-left: auto; font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.sommaire a:focus-visible { outline-offset: -8px; }
+.sommaire a:hover:focus-visible { outline-color: var(--noir); }
+
+.nom {
+	display: flex; align-self: end;
+	margin: 0; padding: .06em 0 .05em 20px; overflow: hidden;
+	font-size: 23vw; font-weight: 700; line-height: .78; letter-spacing: -.03em;
+}
+/* une lettre qui s'affine ne recalcule qu'elle-même */
+.nom [aria-hidden] { flex: none; text-align: center; contain: layout; }
+.nom span { font-weight: var(--g, 700); transition: font-weight .45s var(--doux); }
+
+/* un nom en deux mots : en quinconce, calés sur les deux bords de leur case */
+.nom.double { flex-direction: column; padding: .06em 20px .05em; font-size: 13.4vw; line-height: .8; align-self: stretch; justify-content: space-between; }
+.nom.double .mot:last-child { align-self: flex-end; }
+.mot { display: flex; }
+/* un nom plus long que « Thémia », à la même largeur */
+.nom.long { font-size: 17.6vw; }
+
+.carte { position: sticky; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; }
+.carte > * { margin: 0; }
+/* le logo en haut de sa case : il tient en entier sur le premier écran */
+.chat, .bete { flex: 1; display: grid; place-items: start center; padding: 20px; }
+/* sa taille suit aussi la hauteur : les cases du dessous restent visibles */
+.chat svg { display: block; width: min(100%, (100vh - 340px) * 1.25); height: auto; overflow: visible; }
+.chat .corps { fill: var(--blanc); }
+.chat .pupille { fill: var(--blanc); }
+
+.accroche, .moment, .phrase, .suite, .travail p { text-wrap: pretty; }
+.accroche, .moment, .bouton { padding: var(--case); border-top: var(--trait); }
+.accroche { font-size: 28px; font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+.moment span { display: block; font-weight: 700; }
+.bouton { display: block; font-weight: 700; }
+.bouton:focus-visible { outline-offset: -8px; }
+.bouton:hover:focus-visible { outline-color: var(--noir); }
+
+.contenu { border-left: var(--trait); }
+.titre {
+	display: flex; gap: .35em; margin: 0; padding: 14px 20px 18px; border-bottom: var(--trait);
+	font-size: clamp(40px, 5.6vw, 96px); font-weight: 700; line-height: .95; letter-spacing: -.03em; word-spacing: .06em;
+}
+.phrase { margin: 0; padding: 20px 20px 0; font-size: clamp(24px, 2.6vw, 40px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
+.suite { margin: 0; padding: 14px 20px 24px; max-width: 62ch; }
+.phrase.seule { padding-bottom: 22px; border-bottom: var(--trait); }
+section + section, .pied { border-top: var(--trait); }
+
+/* la fiche et les travaux : des lignes de tableau, qui s'inversent d'un coup au survol */
+.fiche, .travaux { margin: 0; padding: 0; list-style: none; }
+.fiche div, .travail { display: grid; grid-template-columns: 1fr 2fr; }
+.fiche div + div, .travail + .travail { border-top: var(--trait); }
+.fiche dt, .fiche dd, .travail h3, .travail p { margin: 0; padding: 12px 20px; }
+.fiche dd, .travail p { border-left: var(--trait); }
+.fiche dt { font-weight: 700; }
+h3 { font-size: 24px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+.fiche div:hover, .travail:hover { background: var(--blanc); color: var(--noir); }
+.fiche div:hover dd, .travail:hover p { border-color: var(--noir); }
+.travail a:hover { background: var(--noir); color: var(--blanc); }
+.fiche div:hover :focus-visible, .travail:hover :focus-visible { outline-color: var(--noir); }
+
+/* la palette : une bande qui va d'un bord à l'autre de sa case */
+.fiche .palette dd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-bottom: 0; }
+.pastilles { flex: 0 0 calc(100% + 40px); display: flex; margin: 0 -20px; border-top: 2px solid currentColor; }
+.pastilles button { flex: 1; height: 72px; padding: 0; border: 0; border-radius: 0; color: inherit; background: var(--c); cursor: pointer; }
+.pastilles button + button { border-left: 2px solid currentColor; }
+.pastilles button:focus-visible { outline: 4px solid var(--noir); outline-offset: -10px; box-shadow: inset 0 0 0 6px var(--blanc); }
+
+/* deux cases cliquables côte à côte */
+.liens { display: grid; grid-template-columns: 1fr 1fr; }
+.liens .bouton + .bouton { border-left: var(--trait); }
+button.bouton { border-width: 2px 0 0; background: none; color: inherit; font: 700 18px/1.35 var(--texte); text-align: left; cursor: pointer; }
+button.bouton:hover { background: var(--blanc); color: var(--noir); }
+button.bouton[aria-disabled="true"] { background: none; color: #8c8c8c; cursor: default; }
+
+/* le mini StepHog */
+.source { margin: 0; padding: 0; list-style: none; counter-reset: ligne; font: 20px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.source li { counter-increment: ligne; display: flex; gap: 20px; padding: 10px 20px; }
+.source li::before { content: counter(ligne); }
+.source code { font: inherit; white-space: pre; }
+.source li[aria-current="step"], .etat .change { background: var(--blanc); color: var(--noir); }
+.etat { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: var(--trait); }
+.etat div + div { border-left: var(--trait); }
+.etat dt { padding: 12px 20px 0; font-weight: 700; }
+.etat dd { margin: 0; padding: 0 20px 10px; font-size: 48px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+.compte { margin: 0; padding: var(--case); border-top: var(--trait); }
+
+/* les essais et les glissières : les mêmes d'une page à l'autre */
+.demo { border-bottom: var(--trait); }
+.demo[hidden] { display: none; }
+.curseur { appearance: none; display: block; margin: 0; border: var(--trait); border-radius: 0; background: linear-gradient(var(--blanc) 0 0) 0 0 / var(--v, 0%) 100% no-repeat; cursor: pointer; }
+.curseur::-webkit-slider-thumb { appearance: none; width: 2px; height: 20px; background: var(--blanc); }
+.curseur::-moz-range-thumb { width: 2px; height: 20px; border: 0; border-radius: 0; background: var(--blanc); }
+
+/* vers les autres pages, en grand */
+.suite-pages { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--trait); }
+.suite-pages a + a { border-left: var(--trait); }
+.ailleurs { display: block; padding: 16px 20px 22px; font-size: clamp(26px, 3.2vw, 60px); font-weight: 700; line-height: .98; letter-spacing: -.03em; text-decoration: none; }
+.ailleurs span { display: block; margin-bottom: 8px; font-size: 18px; line-height: 1.35; letter-spacing: 0; }
+.ailleurs:focus-visible { outline-offset: -8px; }
+.ailleurs:hover:focus-visible { outline-color: var(--noir); }
+
+/* en bas de chaque page, sa bête dort ; elle se réveille quand on passe */
+.pied { display: flex; align-items: end; min-height: 136px; justify-content: space-between; padding: 20px; font-weight: 700; }
+.pied p { margin: 0; }
+.chat-dort { width: 120px; }
+.chat-dort svg { display: block; width: 100%; height: auto; }
+/* il dort d'un oeil : au survol, le troisieme s'ouvre */
+.chat-dort .troisieme { transform-box: fill-box; transform-origin: center; transform: scaleY(0); transition: transform .5s var(--doux); }
+.pied:hover .troisieme { transform: none; }
+
+/* le titre de la section reste en haut tant qu'on est dedans */
+@media (min-width: 901px) and (min-height: 600px) {
+	.titre { position: sticky; top: 0; z-index: 1; background: var(--noir); }
+	.contenu a, .contenu button { scroll-margin-top: 140px; }
+}
+
+@media (max-width: 1100px) {
+	.sommaire small { display: none; }
+}
+@media (max-width: 900px) {
+	.page, .enseigne { grid-template-columns: minmax(0, 1fr); }
+	.enseigne { height: auto; }
+	.nom.long { font-size: 21vw; }
+	.nom.double { font-size: 24vw; }
+	.sommaire { flex-direction: row; border-left: 0; border-top: var(--trait); }
+	.sommaire a { flex: 1 1 auto; flex-wrap: wrap; align-items: start; align-content: start; gap: 0 .4em; padding: 10px 12px; }
+	.sommaire a:first-child { padding-left: 20px; }
+	.sommaire a + a { border-top: 0; border-left: var(--trait); }
+	.carte { position: static; height: auto; }
+	.chat svg { width: min(70%, 320px); }
+	.contenu { border-left: 0; border-top: var(--trait); }
+}
+@media (max-width: 560px) {
+	.pages { grid-auto-columns: auto; }
+	.pages a { padding: 10px 12px; font-size: 16px; }
+	.pages a:first-child { padding-left: 20px; }
+	.fiche div, .travail { grid-template-columns: 1fr; }
+	.fiche dt, .travail h3 { padding-bottom: 0; }
+	.fiche dd, .travail p { border-left: 0; padding-top: 4px; }
+	.source { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nom span, .chat-dort .troisieme { transition: none; }
+}

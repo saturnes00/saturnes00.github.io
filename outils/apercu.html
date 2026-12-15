@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- l'image d'aperçu pour les partages (1200 x 630) : ouvrir cette page et la capturer vers ../images/apercu.png -->
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<style>
+		@font-face { font-family: "Funnel Display"; src: url("../polices/FunnelDisplay.woff2") format("woff2"); font-weight: 300 800; }
+		html, body { margin: 0; }
+		body { width: 1200px; height: 630px; background: #000; color: #fff; font-family: "Funnel Display", sans-serif; display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+		h1 { margin: 0; padding: 18px 12px 14px; border-bottom: 4px solid #fff; font-size: 338px; font-weight: 700; letter-spacing: -.03em; line-height: .78; }
+		.bas { display: grid; grid-template-columns: 5fr 7fr; }
+		#chat { display: grid; place-items: center; border-right: 4px solid #fff; }
+		svg { width: 320px; height: auto; }
+		p { margin: 0; padding: 24px 28px; font-size: 52px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+	</style>
+</head>
+<body>
+	<h1>Thémia</h1>
+	<div class="bas">
+		<div id="chat"></div>
+		<p>Je fabrique des logiciels,<br>des jeux et des mondes.</p>
+	</div>
+	<script src="../js/chat.js"></script>
+	<script>
+		const { l, h, corps, yeux } = CHAT;
+		let defs = "", pupilles = "";
+		yeux.forEach((o, i) => {
+			const [cx, cy, rx, ry] = o.pupille;
+			defs += `<clipPath id="o${i}"><path d="${o.d}"/></clipPath>`;
+			pupilles += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" clip-path="url(#o${i})"/>`;
+		});
+		document.getElementById("chat").innerHTML =
+			`<svg viewBox="0 0 ${l} ${h}"><defs>${defs}</defs>${pupilles}<path d="${corps}" fill="#fff" fill-rule="evenodd"/></svg>`;
+	</script>
+</body>
+</html>

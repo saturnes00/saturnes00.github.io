@@ -1,3 +1,4 @@
+// les étoiles du site Seaditors, reprises telles quelles ; seul ajout : seule() peut suivre la souris
 (() => {
 	const PIX = 3;
 
@@ -223,8 +224,8 @@ void main(){
 		gl.viewport(0, 0, cote, cote);
 		gl.uniform2f(u.uRes, cote, cote);
 		gl.uniform1f(u.uTemps, temps);
-		gl.uniform2f(u.uSouris, -999, -999);
-		gl.uniform1f(u.uLampe, 0);
+		gl.uniform2f(u.uSouris, ...(o.souris || [-999, -999]));
+		gl.uniform1f(u.uLampe, o.lampe || 0);
 		gl.uniform1f(u.uFond, 0);
 		envoyer(gl, u, [{ vis: 1, ...o, x: cote / 2, y: cote / 2, taille: cote * echelle, graine }]);
 		gl.clearColor(0, 0, 0, 0);

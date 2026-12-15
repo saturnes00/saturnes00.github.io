@@ -1,0 +1,44 @@
+/* Seaditors : ce qui n'existe que sur cette page */
+
+/* les couleurs que lit js/abysse.js : ici les étoiles sont blanches, et grises quand elles dorment */
+:root { --nuit: #000000; --fond: #000000; --profond: #000000; --rose: #ffffff; --corail: #ffffff; --violet: #ffffff; --lavande: #ffffff; }
+
+canvas { display: block; image-rendering: pixelated; }
+/* 64 cases de large, la taille saute de 64 en 64 pour que chaque case reste entière */
+.bete canvas, .bete img { width: 512px; width: max(192px, round(down, min(100%, 100vh - 340px), 64px)); height: auto; }
+.petite-etoile { width: 128px; height: 128px; margin: -20px 0 -20px -14px; }
+
+.reglages { display: grid; grid-template-columns: repeat(3, 1fr); }
+.reglages.deux { grid-template-columns: 1fr 1fr; }
+.reglages > * + * { border-left: var(--trait); }
+button.bouton + button.bouton { border-left-width: 2px; }
+.bouton[aria-pressed="true"] { background: var(--blanc); color: var(--noir); }
+.bouton[aria-pressed="true"]:focus-visible { outline-color: var(--noir); }
+
+/* la mini trameuse */
+.trameuse canvas { width: 100%; }
+.grain { display: flex; align-items: center; gap: 16px; padding: var(--case); border-top: var(--trait); font-weight: 700; }
+.grain input { flex: 1; min-width: 0; height: 24px; }
+.fichier { position: relative; cursor: pointer; }
+.fichier:hover { background: var(--blanc); color: var(--noir); }
+.fichier span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.fichier input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.fichier:focus-within { outline: 4px solid var(--blanc); outline-offset: -8px; }
+
+/* la feuille de PixelShell */
+.feuille canvas { margin: 0 auto; touch-action: none; cursor: crosshair; }
+.feuille canvas:focus-visible { outline-offset: -4px; }
+
+/* les étoiles à venir */
+.endormies { display: grid; grid-template-columns: repeat(3, 1fr); }
+.endormies canvas { justify-self: center; width: 88px; width: max(88px, round(down, 100% - 8px, 88px)); height: auto; }
+
+@media (max-width: 900px) {
+	.bete canvas, .bete img { width: 256px; width: round(down, min(100%, 400px), 64px); }
+}
+@media (max-width: 560px) {
+	.reglages .bouton { padding: 14px 12px; font-size: 16px; }
+	.reglages .bouton:first-child, .reglages .fichier { padding-left: 20px; }
+	.reglages.deux { grid-template-columns: 1fr; }
+	.reglages.deux > * + * { border-left: 0; }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr" data-absent="Seaditors · à tout à l'heure">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Seaditors · Thémia</title>
+	<meta name="description" content="Seaditors, une suite de logiciels pour exercer votre créativité. Gratuits et libres, pour Mac, Windows et Linux.">
+	<meta name="theme-color" content="#000000">
+	<meta name="color-scheme" content="dark">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Seaditors">
+	<meta property="og:description" content="Une famille d'outils pour fabriquer des images qui ont du grain.">
+	<meta property="og:image" content="https://saturnes00.github.io/images/apercu-seaditors.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:url" content="https://saturnes00.github.io/seaditors.html">
+	<meta property="og:locale" content="fr_FR">
+	<link rel="canonical" href="https://saturnes00.github.io/seaditors.html">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="images/favicon-seaditors.svg" type="image/svg+xml">
+	<link rel="preload" href="polices/FunnelDisplay.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/seaditors.css">
+	<link rel="prefetch" href="index.html">
+	<link rel="prefetch" href="forest-utilities.html">
+</head>
+<body>
+	<a class="evitement" href="#contenu">Aller au contenu</a>
+
+	<nav class="pages" aria-label="Pages">
+		<a href="index.html">Thémia</a>
+		<a href="forest-utilities.html">Forest Utilities</a>
+		<a href="seaditors.html" aria-current="page">Seaditors</a>
+	</nav>
+
+	<div class="page">
+		<header class="entete">
+			<div class="enseigne">
+				<h1 class="nom long" aria-label="Seaditors">Seaditors</h1>
+				<nav class="sommaire" aria-label="Sections">
+					<a href="#crunchcrab"><span>01</span> Crunch Crab <small>dispo</small></a>
+					<a href="#pixelshell"><span>02</span> PixelShell <small>dispo</small></a>
+					<a href="#bientot"><span>03</span> Bientôt <small>en cours</small></a>
+				</nav>
+			</div>
+			<div class="carte">
+				<div class="bete" role="img" aria-label="Une étoile de mer en pixel art, dessinée en lignes parallèles, avec une spirale au cœur"><canvas width="64" height="64"></canvas></div>
+				<p class="accroche">Une famille d'outils pour fabriquer des images qui ont du grain.</p>
+				<p class="moment"><span>À télécharger</span> <a href="#crunchcrab">Crunch Crab</a> et <a href="#pixelshell">PixelShell</a>, gratuits et libres.</p>
+				<a class="bouton" href="https://github.com/saturnes00">saturnes00 sur GitHub</a>
+			</div>
+		</header>
+
+		<main id="contenu" class="contenu">
+			<section id="crunchcrab" aria-labelledby="t-crunchcrab">
+				<h2 id="t-crunchcrab" class="titre"><span>01</span> Crunch Crab</h2>
+				<p class="phrase seule">Trame, glitche et recolore tes images, tes GIF et tes vidéos comme tu le sens.</p>
+				<!-- une mini trameuse : tout se passe dans la page, l'image n'est envoyée nulle part -->
+				<div class="trameuse demo" role="group" aria-label="Essai : tramer une image" hidden>
+					<canvas role="img" aria-label="Une lune au-dessus de la mer, tramée en noir et blanc"></canvas>
+					<div class="reglages">
+						<button type="button" class="bouton" data-mode="points" aria-pressed="true">Points</button>
+						<button type="button" class="bouton" data-mode="lignes" aria-pressed="false">Lignes</button>
+						<button type="button" class="bouton" data-mode="rien" aria-pressed="false">Original</button>
+					</div>
+					<div class="reglages deux">
+						<label class="grain"><span>Grain</span><input class="curseur" type="range" min="1" max="12" value="4"></label>
+						<label class="bouton fichier"><span>Essayer avec ton image</span><input type="file" accept="image/*"></label>
+					</div>
+					<p class="compte" aria-live="polite">Ton image reste sur ta machine.</p>
+				</div>
+				<dl class="fiche">
+					<div><dt>Sa bête</dt><dd>Un crabe.</dd></div>
+					<div><dt>Les calques</dt><dd>Chacun a son propre look, et un masque qui dit où il s'applique.</dd></div>
+					<div><dt>Les styles</dt><dd>28 prêts à l'emploi, plus les tiens si tu le veux.</dd></div>
+					<div><dt>En série</dt><dd>Le traitement d'un dossier entier.</dd></div>
+					<div><dt>Tourne sur</dt><dd>macOS, Windows et Linux.</dd></div>
+					<div><dt>État</dt><dd>Disponible, gratuit et libre.</dd></div>
+				</dl>
+				<div class="liens">
+					<a class="bouton" href="https://github.com/saturnes00/CrunchCrab/releases/latest">Télécharger Crunch Crab</a>
+					<a class="bouton" href="https://github.com/saturnes00/CrunchCrab">Voir le code</a>
+				</div>
+			</section>
+
+			<section id="pixelshell" aria-labelledby="t-pixelshell">
+				<h2 id="t-pixelshell" class="titre"><span>02</span> PixelShell</h2>
+				<p class="phrase seule">Dessine au pixel près, anime image par image, découpe tes planches de sprites.</p>
+				<!-- une mini feuille de pixel art : souris, doigt ou clavier -->
+				<div class="feuille demo" role="group" aria-label="Essai : dessiner en pixel art" hidden>
+					<canvas tabindex="0" role="application" aria-label="Feuille de 32 cases sur 16. Les flèches déplacent le curseur, Espace noircit ou efface une case." aria-describedby="case"></canvas>
+					<div class="reglages">
+						<button type="button" class="bouton" data-action="symetrie" aria-pressed="false">Symétrie</button>
+						<button type="button" class="bouton" data-action="vider">Tout effacer</button>
+						<button type="button" class="bouton" data-action="garder">Garder en PNG</button>
+					</div>
+					<p class="compte" id="case" aria-live="polite">Dessine sur l'escargot, ou efface-le.</p>
+				</div>
+				<dl class="fiche">
+					<div><dt>Sa bête</dt><dd>Un escargot.</dd></div>
+					<div><dt>Le dessin</dt><dd>Symétries, pixels 2:1 façon Atari, 10 palettes.</dd></div>
+					<div><dt>L'animation</dt><dd>Image par image, avec pelure d'oignon.</dd></div>
+					<div><dt>L'export</dt><dd>PNG, GIF et planches jusqu'à ×32.</dd></div>
+					<div><dt>Tourne sur</dt><dd>macOS, Windows et Linux.</dd></div>
+					<div><dt>État</dt><dd>Disponible, gratuit et libre.</dd></div>
+				</dl>
+				<div class="liens">
+					<a class="bouton" href="https://github.com/saturnes00/PixelShell/releases/latest">Télécharger PixelShell</a>
+					<a class="bouton" href="https://github.com/saturnes00/PixelShell">Voir le code</a>
+				</div>
+			</section>
+
+			<section id="bientot" aria-labelledby="t-bientot">
+				<h2 id="t-bientot" class="titre"><span>03</span> Bientôt</h2>
+				<p class="phrase seule">Trois outils sont encore en préparation. Ils arriveront un par un.</p>
+				<!-- les trois étoiles endormies du site Seaditors -->
+				<div class="endormies" aria-hidden="true">
+					<canvas width="88" height="88" data-graine="7.13"></canvas>
+					<canvas width="88" height="88" data-graine="10.6"></canvas>
+					<canvas width="88" height="88" data-graine="14.2"></canvas>
+				</div>
+			</section>
+
+			<nav class="suite-pages" aria-label="Les autres pages">
+				<a class="ailleurs" href="index.html">Thémia</a>
+				<a class="ailleurs" href="forest-utilities.html">Forest Utilities</a>
+			</nav>
+
+			<footer class="pied">
+				<canvas class="petite-etoile" width="64" height="64" data-graine="36.504" data-pose="4.9" aria-hidden="true"></canvas>
+				<p>Thémia, 2026</p>
+			</footer>
+		</main>
+	</div>
+
+	<script src="js/nom.js"></script>
+	<script src="js/abysse.js"></script>
+	<script src="js/seaditors.js"></script>
+</body>
+</html>
